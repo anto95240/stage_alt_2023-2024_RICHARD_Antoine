@@ -1,9 +1,9 @@
 <template>
-  <div class="container bg-lightgreen rounded-4 d-flex p-0 w-50">
-    <div class="rounded-4 bg-white bienvenue">
+  <div class="home-container bg-lightgreen rounded-4 d-flex p-0">
+    <div class="home-welcome rounded-4 bg-white">
       <h3>Bienvenue</h3>
     </div>
-    <div class="d-flex flex-column w-25 gap-5 mt-5 pb-5">
+    <div class="home-actions d-flex flex-column gap-5">
       <button type="button" class="btn btnHome text-white rounded-3" @click="navigateToLogin('student')">Étudiant</button>
       <button type="button" class="btn btnHome text-white rounded-3" @click="navigateToLogin('teacher')">Intervenant</button>
     </div>        
@@ -25,12 +25,29 @@ export default {
 </script>
 
 <style>
-.container {
-  margin-top: 12rem;
+.home-container {
+  width: min(600px, calc(100% - 2rem));
+  min-height: 300px;
+  margin: clamp(2rem, 12vh, 8rem) auto;
 }
 
 .bg-lightgreen { 
   background-color: #61E294;
+}
+
+.home-welcome {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.25);
+}
+
+.home-actions {
+  flex: 1;
+  justify-content: center;
+  padding: 2rem;
 }
 
 .btnHome:hover{
@@ -38,14 +55,23 @@ export default {
 }
 
 .btnHome{
+    width: 100%;
     background-color: #00B2CA;
     box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
 }
 
-.bienvenue {
-  width: 50%;
-  box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.25);
-  text-align: center;
-  padding-top: 5rem !important;
+@media (max-width: 576px) {
+  .home-container {
+    flex-direction: column;
+  }
+
+  .home-welcome,
+  .home-actions {
+    width: 100%;
+  }
+
+  .home-welcome {
+    min-height: 140px;
+  }
 }
 </style>

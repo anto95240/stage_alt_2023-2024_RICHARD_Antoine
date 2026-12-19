@@ -3,6 +3,31 @@
 from django.db import migrations, models
 
 
+def rename_table(schema_editor, model, old_table, new_table):
+    if old_table.lower() == new_table.lower() and old_table != new_table:
+        temporary_table = f'{old_table}_rename_tmp'
+        schema_editor.alter_db_table(model, old_table, temporary_table)
+        schema_editor.alter_db_table(model, temporary_table, new_table)
+    elif old_table != new_table:
+        schema_editor.alter_db_table(model, old_table, new_table)
+
+
+def rename_doc_table(apps, schema_editor):
+    user = apps.get_model('user', 'User')
+    through_model = user._meta.get_field('Doc').remote_field.through
+    old_table = through_model._meta.db_table
+    new_table = f'{user._meta.db_table}_doc'
+    rename_table(schema_editor, through_model, old_table, new_table)
+
+
+def reverse_rename_doc_table(apps, schema_editor):
+    user = apps.get_model('user', 'User')
+    through_model = user._meta.get_field('doc').remote_field.through
+    old_table = through_model._meta.db_table
+    new_table = f'{user._meta.db_table}_Doc'
+    rename_table(schema_editor, through_model, old_table, new_table)
+
+
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -25,10 +50,20 @@ class Migration(migrations.Migration):
             old_name='Class',
             new_name='classe',
         ),
-        migrations.RenameField(
-            model_name='user',
-            old_name='Doc',
-            new_name='doc',
+        migrations.SeparateDatabaseAndState(
+            database_operations=[
+                migrations.RunPython(
+                    rename_doc_table,
+                    reverse_rename_doc_table,
+                ),
+            ],
+            state_operations=[
+                migrations.RenameField(
+                    model_name='user',
+                    old_name='Doc',
+                    new_name='doc',
+                ),
+            ],
         ),
         migrations.RenameField(
             model_name='user',

@@ -4,6 +4,7 @@ import router from './router';
 import App from './App.vue';
 import store from './store';
 import axios from 'axios';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 // Configure axios default base URL
 axios.defaults.baseURL = 'http://localhost:8000/';

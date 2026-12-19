@@ -1,10 +1,10 @@
 <template>
-  <div class="container bg-lightgreen rounded-4 d-flex p-0 w-50 mx-auto">
-    <div class="rounded-4 bg-white bienvenue d-flex flex-column">
+  <div class="auth-container bg-lightgreen rounded-4 d-flex p-0">
+    <div class="auth-aside rounded-4 bg-white d-flex flex-column">
       <h3 class="mx-auto">Espace {{ role }}</h3>
       <button type="button" class="btn btnRegister text-white w-75 m-auto rounded-3" @click="navigateToLogin">Se connecter</button>
     </div>
-    <div class="d-flex flex-column w-50 gap-5 mt-5 pb-5">
+    <div class="auth-content d-flex flex-column gap-4 p-4">
       <h3>INSCRIPTION</h3>
       <form class="row g-3" @submit.prevent="submitForm">
         <div v-if="errors.wrong_credentials" class="mb-3 d-flex flex-column align-items-start text-start">
@@ -157,8 +157,10 @@ export default {
 </script>
 
 <style>
-.container {
-  margin-top: 6rem;
+.auth-container {
+  width: min(960px, calc(100% - 2rem));
+  min-height: 360px;
+  margin: clamp(2rem, 8vh, 6rem) auto;
 }
 
 .bg-lightgreen { 
@@ -174,16 +176,43 @@ export default {
     box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
 }
 
-.bienvenue {
-  width: 35%;
+.auth-aside {
+  flex: 0 0 34%;
+  justify-content: center;
+  padding: 2rem;
   box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.25);
-  margin-right: 10%;
-  padding-top: 5rem !important;
+}
+
+.auth-content {
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+}
+
+.auth-content form {
+  width: 100%;
 }
 
 .form-control {
   width: 100% !important;
   background-color: white;
   padding: 12px;
+}
+
+@media (max-width: 700px) {
+  .auth-container {
+    flex-direction: column;
+  }
+
+  .auth-aside {
+    flex-basis: auto;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .auth-content {
+    width: 100%;
+    padding: 1.5rem !important;
+  }
 }
 </style>  

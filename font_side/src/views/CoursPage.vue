@@ -128,7 +128,7 @@
       };
     },
     mounted() {
-      document.title = 'Account | EduCool'
+      document.title = 'Cours | EduCool'
       this.getUserFromCookies();
     },
     methods: {
@@ -187,14 +187,14 @@
   
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
 #app {
   font-family: 'Poppins', sans-serif !important;
   text-align: left !important;
   color: #2c3e50;
   margin-top: 0px !important;
 }
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
 
 ::after,
 ::before {

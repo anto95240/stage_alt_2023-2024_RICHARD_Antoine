@@ -1,7 +1,7 @@
 Django
 djangorestframework
 django-cors-headers
-mysqlclient
 djoser
 pymysql
 django-colorfield
+Pillow

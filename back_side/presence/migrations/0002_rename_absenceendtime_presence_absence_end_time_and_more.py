@@ -3,6 +3,31 @@
 from django.db import migrations
 
 
+def rename_table(schema_editor, model, old_table, new_table):
+    if old_table.lower() == new_table.lower() and old_table != new_table:
+        temporary_table = f'{old_table}_rename_tmp'
+        schema_editor.alter_db_table(model, old_table, temporary_table)
+        schema_editor.alter_db_table(model, temporary_table, new_table)
+    elif old_table != new_table:
+        schema_editor.alter_db_table(model, old_table, new_table)
+
+
+def rename_student_table(apps, schema_editor):
+    presence = apps.get_model('presence', 'Presence')
+    through_model = presence._meta.get_field('Student').remote_field.through
+    old_table = through_model._meta.db_table
+    new_table = f'{presence._meta.db_table}_student'
+    rename_table(schema_editor, through_model, old_table, new_table)
+
+
+def reverse_rename_student_table(apps, schema_editor):
+    presence = apps.get_model('presence', 'Presence')
+    through_model = presence._meta.get_field('student').remote_field.through
+    old_table = through_model._meta.db_table
+    new_table = f'{presence._meta.db_table}_Student'
+    rename_table(schema_editor, through_model, old_table, new_table)
+
+
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -40,9 +65,19 @@ class Migration(migrations.Migration):
             old_name='LateDuration',
             new_name='late_duration',
         ),
-        migrations.RenameField(
-            model_name='presence',
-            old_name='Student',
-            new_name='student',
+        migrations.SeparateDatabaseAndState(
+            database_operations=[
+                migrations.RunPython(
+                    rename_student_table,
+                    reverse_rename_student_table,
+                ),
+            ],
+            state_operations=[
+                migrations.RenameField(
+                    model_name='presence',
+                    old_name='Student',
+                    new_name='student',
+                ),
+            ],
         ),
     ]

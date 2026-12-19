@@ -3,6 +3,31 @@
 from django.db import migrations
 
 
+def rename_table(schema_editor, model, old_table, new_table):
+    if old_table.lower() == new_table.lower() and old_table != new_table:
+        temporary_table = f'{old_table}_rename_tmp'
+        schema_editor.alter_db_table(model, old_table, temporary_table)
+        schema_editor.alter_db_table(model, temporary_table, new_table)
+    elif old_table != new_table:
+        schema_editor.alter_db_table(model, old_table, new_table)
+
+
+def rename_students_table(apps, schema_editor):
+    course = apps.get_model('planning', 'Course')
+    through_model = course._meta.get_field('Students').remote_field.through
+    old_table = through_model._meta.db_table
+    new_table = f'{course._meta.db_table}_students'
+    rename_table(schema_editor, through_model, old_table, new_table)
+
+
+def reverse_rename_students_table(apps, schema_editor):
+    course = apps.get_model('planning', 'Course')
+    through_model = course._meta.get_field('students').remote_field.through
+    old_table = through_model._meta.db_table
+    new_table = f'{course._meta.db_table}_Students'
+    rename_table(schema_editor, through_model, old_table, new_table)
+
+
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -50,10 +75,20 @@ class Migration(migrations.Migration):
             old_name='StartTime',
             new_name='start_time',
         ),
-        migrations.RenameField(
-            model_name='course',
-            old_name='Students',
-            new_name='students',
+        migrations.SeparateDatabaseAndState(
+            database_operations=[
+                migrations.RunPython(
+                    rename_students_table,
+                    reverse_rename_students_table,
+                ),
+            ],
+            state_operations=[
+                migrations.RenameField(
+                    model_name='course',
+                    old_name='Students',
+                    new_name='students',
+                ),
+            ],
         ),
         migrations.RenameField(
             model_name='course',

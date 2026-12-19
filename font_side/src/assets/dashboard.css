@@ -214,6 +214,33 @@ body {
   box-shadow: 0 2px 8px rgb(18 48 71 / 6%);
 }
 
+.app-shell .calendar-view-switch {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.375rem;
+  margin-bottom: 0.5rem;
+}
+
+.app-shell .calendar-view-option {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.375rem;
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-size: 0.875rem;
+}
+
+.app-shell .calendar-view-option:hover,
+.app-shell .calendar-view-option:focus-visible {
+  border-color: var(--app-primary);
+}
+
+.app-shell .calendar-view-option.active {
+  border-color: var(--app-primary);
+  background: var(--app-primary);
+  color: #ffffff;
+}
+
 .app-shell.wrapper > .main-panel > .content {
   flex: 1 0 auto;
   margin: 0 !important;
@@ -335,14 +362,24 @@ body {
     white-space: nowrap;
   }
 
-  .app-shell .vuecal__heading .weekday-label .full,
-  .app-shell .vuecal__heading .weekday-label .xsmall {
+  .app-shell .small-calendar--week .vuecal__heading .weekday-label .full,
+  .app-shell .small-calendar--week .vuecal__heading .weekday-label .xsmall,
+  .app-shell .small-calendar--day .vuecal__heading .weekday-label .small,
+  .app-shell .small-calendar--day .vuecal__heading .weekday-label .xsmall {
     display: none !important;
   }
 
-  .app-shell .vuecal__heading .weekday-label .small {
+  .app-shell .small-calendar--week .vuecal__heading .weekday-label .small {
     display: inline !important;
     font-size: inherit !important;
+  }
+
+  .app-shell .small-calendar--day .vuecal__heading .weekday-label .full {
+    display: inline !important;
+  }
+
+  .app-shell .calendar-view-switch {
+    justify-content: center;
   }
 
   .app-shell .card-body {

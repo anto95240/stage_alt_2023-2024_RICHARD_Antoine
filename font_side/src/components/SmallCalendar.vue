@@ -1,13 +1,39 @@
 <template>
-  <div>
+  <div
+    class="small-calendar"
+    :class="{
+      'small-calendar--day': activeView === 'day',
+      'small-calendar--week': activeView === 'week'
+    }"
+  >
+    <div class="calendar-view-switch" role="group" aria-label="Affichage du calendrier">
+      <button
+        class="calendar-view-option"
+        :class="{ active: activeView === 'day' }"
+        :aria-pressed="activeView === 'day'"
+        type="button"
+        @click="setActiveView('day')"
+      >
+        Jour
+      </button>
+      <button
+        class="calendar-view-option"
+        :class="{ active: activeView === 'week' }"
+        :aria-pressed="activeView === 'week'"
+        type="button"
+        @click="setActiveView('week')"
+      >
+        Semaine
+      </button>
+    </div>
     <vue-cal
       :events="events"
       :hide-view-selector="true"
-      default-view="week"
+      :default-view="activeView"
       :style="calendarStyle"
-      :locale="locale" 
-      active-view="week" 
-      :disable-views="['years', 'year', 'month', 'day']"
+      :locale="locale"
+      :active-view="activeView"
+      :disable-views="['years', 'year', 'month']"
       :time-from="8 * 60"
       :time-to="19 * 60"
     >
@@ -42,6 +68,9 @@ export default {
       events: [],
       locale: 'fr',
       userId: null,
+      activeView: typeof window !== 'undefined' && window.matchMedia('(max-width: 767.98px)').matches
+        ? 'day'
+        : 'week',
       calendarStyle: {
         'padding': '10px',
         'width': '100%',
@@ -50,6 +79,9 @@ export default {
     };
   },
   methods: {
+    setActiveView(view) {
+      this.activeView = view;
+    },
     fetchEvents() {
       if (!this.role || !this.userId) {
         console.error("Role ou userId non définis");

@@ -1,11 +1,12 @@
 <template>
-    <div class="container bg-lightgreen rounded-4 d-flex p-0 w-50 justify-content-center">
-      <div class="d-flex flex-column w-50 gap-5 mt-5 pb-5">
-        <h3>Vous avez été déconnecter</h3>
-        <button class="btn btnDeco rounded-3" @click="navigateToHome">Se connecter</button>
-      </div>        
-    </div>
-  </template>
+  <main class="logout-page">
+    <section class="logout-card">
+      <h1>Déconnexion réussie</h1>
+      <p>Vous êtes maintenant déconnecté.</p>
+      <button class="btn btnLogout rounded-3" type="button" @click="navigateToHome">Retour à l'accueil</button>
+    </section>
+  </main>
+</template>
 
 <script>
   export default {
@@ -23,31 +24,43 @@
 </script>
 
 <style scoped>
-.container {
-  margin-top: 12rem;
+.logout-page {
+  display: grid;
+  min-height: 100vh;
+  padding: 1.5rem;
+  place-items: center;
 }
 
-.bg-lightgreen { 
-  background-color: #61E294;
+.logout-card {
+  width: min(32rem, 100%);
+  padding: clamp(2rem, 6vw, 3.5rem);
+  border: 1px solid #a9d8b8;
+  border-radius: 1rem;
+  background: var(--auth-background);
+  box-shadow: 0 0.75rem 2rem rgb(18 48 71 / 12%);
+  color: #1f2937;
+  text-align: center;
 }
 
-.btnDeco:hover{
-    background-color: #1fa3b5;
+.logout-card h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.5rem, 5vw, 2rem);
 }
 
-.btnDeco{
-    background-color: #00B2CA;
-    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+.logout-card p {
+  margin-bottom: 1.5rem;
 }
 
-.bienvenue {
-  width: 35%;
-  box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.25);
-  margin-right: 10%;
-  padding-top: 5rem !important;
+.btnLogout {
+  border-color: #0f766e;
+  background: #0f766e;
+  color: #ffffff;
 }
 
-.form-control {
-  width: 200%;
+.btnLogout:hover,
+.btnLogout:focus-visible {
+  border-color: #115e59;
+  background: #115e59;
+  color: #ffffff;
 }
 </style>

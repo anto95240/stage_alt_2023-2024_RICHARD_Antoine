@@ -112,7 +112,7 @@ export default {
 }
 
 .bg-lightgreen { 
-  background-color: #e8f5ef;
+  background-color: var(--auth-background);
 }
 
 .btnLogin:hover{

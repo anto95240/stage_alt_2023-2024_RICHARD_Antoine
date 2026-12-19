@@ -73,7 +73,7 @@
               </li>
               <li class="nav-item dropdown">
                 <a class="nav-link" @click="navigateToAccount">
-                  <i class="fa-solid fa-circle-user fa-2xl"></i>
+                  <img :src="photo" class="rounded-circle" width="25" height="25" alt="Profil" />
                 </a>
               </li>
             </ul>
@@ -123,7 +123,8 @@
       return {
         isSidebarExpanded: false,
         firstName: '',
-        lastName: ''
+        lastName: '',
+        photo: 'https://i.pravatar.cc/150?img=3'
       };
     },
     mounted() {
@@ -163,7 +164,7 @@
         axios.post('/logout/', {}, { withCredentials: true })
           .then(response => {
             if (response.data.success) {
-              this.$router.push({ name: 'LogOut' });
+              this.$router.push({ name: 'LogOut', params: { role: this.role } });
             }
           })
           .catch(error => {

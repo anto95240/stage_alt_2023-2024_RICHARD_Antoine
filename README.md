@@ -115,9 +115,4 @@ Pour accéder à l'interface d'administration de Django, visitez `http://localho
 ### Autre informations utiles
 Si le démarrage indique que le port `8000` ou `5173` est déjà utilisé, arrêtez les anciennes fenêtres Django/Vite avec `Ctrl+C`, puis relancez `start.bat`.
 
-Il peut y avoir un problème lors de la déconnexion. Pour résoudre cela :
-1. Ouvrez l'inspecteur de votre navigateur (clic droit → Inspecter).
-2. Allez dans l'onglet "Application".
-3. Sous la section "Storage", développez "Cookies" et sélectionnez le lien du site.
-4. Supprimez les cookies "csrftoken" et "sessionid".
-5. Vous pourrez maintenant vous déconnecter correctement.
+Le bouton « Déconnexion » ferme la session puis affiche une confirmation. Si la session ne se ferme pas, vérifiez que les serveurs frontend et backend utilisent tous deux l'adresse `localhost`.

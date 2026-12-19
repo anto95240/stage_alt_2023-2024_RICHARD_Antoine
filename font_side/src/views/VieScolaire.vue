@@ -365,7 +365,7 @@
         axios.post('/logout/', {}, { withCredentials: true })
           .then(response => {
             if (response.data.success) {
-              this.$router.push({ name: 'LogOut' });
+              this.$router.push({ name: 'LogOut', params: { role: this.role } });
             }
           })
           .catch(error => {
@@ -621,12 +621,5 @@ a.sidebar-link {
     padding-left: 0.5rem !important;
   }
 
-  .tabs .card-body {
-    overflow-x: auto;
-  }
-
-  .tabs .table {
-    min-width: 34rem;
-  }
 }
 </style>

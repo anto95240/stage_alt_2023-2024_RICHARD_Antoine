@@ -325,7 +325,7 @@ export default {
       axios.post('/logout/', {}, { withCredentials: true })
         .then(response => {
           if (response.data.success) {
-            this.$router.push({ name: 'LogOut' });
+            this.$router.push({ name: 'LogOut', params: { role: this.role } });
           }
         })
         .catch(error => {

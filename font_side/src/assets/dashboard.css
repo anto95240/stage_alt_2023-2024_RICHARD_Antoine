@@ -8,6 +8,7 @@
   --app-primary: #0f766e;
   --app-primary-hover: #115e59;
   --app-navigation: #123047;
+  --auth-background: #c1e7cc;
 }
 
 html,
@@ -324,5 +325,32 @@ body {
 
   .app-shell .footer {
     padding: 0.75rem !important;
+  }
+
+  .app-shell .vuecal__heading {
+    font-size: 0.75rem;
+  }
+
+  .app-shell .vuecal__heading .weekday-label {
+    white-space: nowrap;
+  }
+
+  .app-shell .vuecal__heading .weekday-label .full,
+  .app-shell .vuecal__heading .weekday-label .xsmall {
+    display: none !important;
+  }
+
+  .app-shell .vuecal__heading .weekday-label .small {
+    display: inline !important;
+    font-size: inherit !important;
+  }
+
+  .app-shell .card-body {
+    overflow-x: auto;
+  }
+
+  .app-shell .table {
+    min-width: 36rem;
+    font-size: 0.95rem;
   }
 }

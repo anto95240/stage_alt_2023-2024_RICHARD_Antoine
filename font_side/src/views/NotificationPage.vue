@@ -1,12 +1,12 @@
 <template>
-  <div class="wrapper">
+  <div class="wrapper app-shell">
     <aside :class="{ expand: isSidebarExpanded }" id="sidebar">
         <div class="d-flex">
-            <button class="toggle-btn" type="button" @click="toggleSidebar">
+            <button class="toggle-btn" type="button" aria-label="Basculer le menu" @click="toggleSidebar">
                 <i class="fa-solid fa-grip"></i>
             </button>
             <div class="sidebar-logo">
-                <a href="#"></a>
+                <a href="#" @click.prevent="navigateToHome">EduCool</a>
             </div>
         </div>
         <ul class="sidebar-nav">
@@ -63,7 +63,7 @@
           <div class="navbar-wrapper">
             <p class="navbar-brand text-white">Notification</p>
           </div>
-          <div class="collapse navbar-collapse justify-content-between" style="margin-left: 35%;">
+          <div class="navbar-collapse justify-content-between">
             <p>Espace {{ role }} - {{ lastName }} {{ firstName }}</p>
             <ul class="navbar-nav ms-5">
               <li class="nav-item dropdown">
@@ -174,7 +174,7 @@
   };
 </script>
   
-<style>
+<style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
 
 #app {

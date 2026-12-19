@@ -5,6 +5,8 @@ import App from './App.vue';
 import store from './store';
 import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import './assets/dashboard.css';
 
 // Configure axios default base URL
 axios.defaults.baseURL = 'http://localhost:8000/';

@@ -1,12 +1,12 @@
 <template>
-  <div class="wrapper">
+  <div class="wrapper app-shell">
     <aside :class="{ expand: isSidebarExpanded }" id="sidebar">
         <div class="d-flex">
-            <button class="toggle-btn" type="button" @click="toggleSidebar">
+            <button class="toggle-btn" type="button" aria-label="Basculer le menu" @click="toggleSidebar">
                 <i class="fa-solid fa-grip"></i>
             </button>
             <div class="sidebar-logo">
-                <a href="#"></a>
+                <a href="#" @click.prevent="navigateToHome">EduCool</a>
             </div>
         </div>
         <ul class="sidebar-nav">
@@ -63,7 +63,7 @@
           <div class="navbar-wrapper">
             <p class="navbar-brand text-white">Vie Scolaire</p>
           </div>
-          <div class="collapse navbar-collapse justify-content-between" style="margin-left: 35%;">
+          <div class="navbar-collapse justify-content-between">
             <p>Espace {{ role }} - {{ lastName }} {{ firstName }}</p>
             <ul class="navbar-nav ms-5">
               <li class="nav-item dropdown">
@@ -376,7 +376,7 @@
   };
 </script>
 
-<style>
+<style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
 
 #app {
@@ -569,10 +569,8 @@ a.sidebar-link {
 
 
 .tabs {
-  margin-top: 1%;
+  margin: 1rem 1.5rem 1.5rem;
   cursor: pointer;
-  margin-left: 8%;
-  
 }
 
 .nav-tabs {
@@ -610,5 +608,25 @@ a.sidebar-link {
 
 .tab-pane.active {
   display: block;
+}
+
+@media (max-width: 767.98px) {
+  .tabs .nav-tabs .nav-item {
+    padding-right: 0.25rem !important;
+    padding-left: 0.25rem !important;
+  }
+
+  .tabs .nav-tabs .nav-link {
+    padding-right: 0.5rem !important;
+    padding-left: 0.5rem !important;
+  }
+
+  .tabs .card-body {
+    overflow-x: auto;
+  }
+
+  .tabs .table {
+    min-width: 34rem;
+  }
 }
 </style>

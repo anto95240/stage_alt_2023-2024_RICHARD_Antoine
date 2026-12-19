@@ -156,7 +156,7 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
 .auth-container {
   width: min(960px, calc(100% - 2rem));
   min-height: 360px;
@@ -164,15 +164,16 @@ export default {
 }
 
 .bg-lightgreen { 
-  background-color: #61E294;
+  background-color: #e8f5ef;
 }
 
 .btnRegister:hover{
-    background-color: #1fa3b5;
+    background-color: #115e59;
 }
 
 .btnRegister {
-    background-color: #00B2CA;
+    background-color: #0f766e;
+    border-color: #0f766e;
     box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
 }
 

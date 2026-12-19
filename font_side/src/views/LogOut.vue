@@ -22,7 +22,7 @@
   }
 </script>
 
-<style>
+<style scoped>
 .container {
   margin-top: 12rem;
 }

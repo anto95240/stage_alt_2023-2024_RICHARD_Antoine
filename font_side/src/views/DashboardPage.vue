@@ -1,12 +1,12 @@
 <template>
-  <div class="wrapper">
+  <div class="wrapper app-shell">
     <aside :class="{ expand: isSidebarExpanded }" id="sidebar">
         <div class="d-flex">
-            <button class="toggle-btn" type="button" @click="toggleSidebar">
+            <button class="toggle-btn" type="button" aria-label="Basculer le menu" @click="toggleSidebar">
                 <i class="fa-solid fa-grip"></i>
             </button>
             <div class="sidebar-logo">
-                <a href="#"></a>
+                <a href="#" @click.prevent="navigateToHome">EduCool</a>
             </div>
         </div>
         <ul class="sidebar-nav">
@@ -63,7 +63,7 @@
           <div class="navbar-wrapper">
             <p class="navbar-brand text-white">Dashboard</p>
           </div>
-          <div class="collapse navbar-collapse justify-content-between" style="margin-left: 35%;">
+          <div class="navbar-collapse justify-content-between">
             <p>Espace {{ role }} - {{ lastName }} {{ firstName }}</p>
             <ul class="navbar-nav ms-5">
               <li class="nav-item dropdown">
@@ -82,7 +82,7 @@
       </nav>
       <!-- End Navbar -->
       <div class="panel-header panel-header-lg">
-        <a class="d-flex gap-2 text-dark planning w-25" style="height: 14%;" @click="navigateToCours">
+        <a class="d-flex gap-2 planning planning-link" @click="navigateToCours">
           <h1 class="text-white ms-5">Planning</h1>
           <h1 class="text-white ms-3">></h1>
         </a>        
@@ -336,7 +336,7 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
 
 #app {

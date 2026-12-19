@@ -1,0 +1,328 @@
+:root {
+  color-scheme: light;
+  --app-background: #f3f6fa;
+  --app-surface: #ffffff;
+  --app-text: #1f2937;
+  --app-muted: #526174;
+  --app-border: #d9e2ec;
+  --app-primary: #0f766e;
+  --app-primary-hover: #115e59;
+  --app-navigation: #123047;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--app-background);
+  color: var(--app-text);
+  font-family: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.app-shell.wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--app-background);
+}
+
+.app-shell.wrapper > #sidebar {
+  position: sticky !important;
+  top: 0;
+  align-self: flex-start;
+  display: flex;
+  flex: 0 0 4.5rem;
+  flex-direction: column;
+  width: 4.5rem;
+  min-width: 4.5rem;
+  height: 100vh !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--app-navigation);
+  box-shadow: 2px 0 12px rgb(18 48 71 / 12%);
+  z-index: 20;
+}
+
+.app-shell.wrapper > #sidebar.expand {
+  flex-basis: 16.25rem;
+  width: 16.25rem;
+  min-width: 16.25rem;
+}
+
+.app-shell #sidebar .toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  min-height: 3.75rem;
+  padding: 0.75rem;
+}
+
+.app-shell #sidebar .toggle-btn i,
+.app-shell #sidebar .sidebar-link i {
+  color: #f8fafc;
+}
+
+.app-shell #sidebar .sidebar-logo a {
+  color: #f8fafc;
+  font-size: 1.05rem;
+}
+
+.app-shell #sidebar .sidebar-nav {
+  margin: 0;
+  padding: 1rem 0.5rem;
+}
+
+.app-shell #sidebar .sidebar-nav hr {
+  border-color: #9fb3c8;
+  opacity: 0.35;
+}
+
+.app-shell #sidebar a.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border-left: 3px solid transparent;
+  border-radius: 0.375rem;
+  color: #f8fafc;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.app-shell #sidebar .sidebar-link i {
+  flex: 0 0 1.25rem;
+  margin: 0;
+  text-align: center;
+}
+
+.app-shell #sidebar .sidebar-item.active {
+  border-left: 3px solid #5eead4;
+  background: #1d4861;
+}
+
+.app-shell #sidebar .sidebar-item a:hover,
+.app-shell #sidebar .sidebar-footer a:hover {
+  border-left-color: #5eead4;
+  background: #1d4861;
+  color: #ffffff;
+}
+
+.app-shell #sidebar .sidebar-footer {
+  margin-top: auto;
+  padding: 0.5rem;
+}
+
+.app-shell.wrapper > .main-panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: auto !important;
+  min-width: 0;
+  min-height: 100vh;
+  background: var(--app-background);
+}
+
+.app-shell .navbar {
+  min-height: 3.75rem;
+  padding: 0.5rem 1.5rem;
+  background: var(--app-navigation) !important;
+  color: #f8fafc;
+}
+
+.app-shell .navbar .container-fluid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0;
+}
+
+.app-shell .navbar .navbar-brand,
+.app-shell .navbar p,
+.app-shell .navbar .nav-link {
+  margin-bottom: 0;
+  color: #f8fafc !important;
+}
+
+.app-shell .navbar .navbar-collapse {
+  display: flex !important;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin: 0 !important;
+}
+
+.app-shell .navbar .navbar-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 !important;
+}
+
+.app-shell .navbar .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.5rem;
+}
+
+.app-shell .navbar img {
+  object-fit: cover;
+}
+
+.app-shell .panel-header {
+  margin: 0;
+}
+
+.app-shell .panel-header-lg {
+  padding: 1.25rem 1.5rem 0.75rem;
+  background: var(--app-background);
+}
+
+.app-shell .planning-link {
+  width: fit-content !important;
+  height: auto !important;
+  align-items: center;
+  margin: 0 0 0.75rem;
+  color: var(--app-text);
+  text-decoration: none;
+}
+
+.app-shell .planning-link h1 {
+  margin: 0;
+  color: var(--app-text) !important;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+}
+
+.app-shell .vuecal {
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+  background: var(--app-surface);
+  box-shadow: 0 2px 8px rgb(18 48 71 / 6%);
+}
+
+.app-shell.wrapper > .main-panel > .content {
+  flex: 1 0 auto;
+  margin: 0 !important;
+  padding: 1.5rem;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+
+.app-shell .content > .row {
+  row-gap: 1rem;
+}
+
+.app-shell .card {
+  height: 100%;
+  overflow: hidden;
+  border-color: var(--app-border);
+  border-radius: 0.75rem;
+  background: var(--app-surface);
+  box-shadow: 0 2px 8px rgb(18 48 71 / 5%);
+}
+
+.app-shell .card-header {
+  background: var(--app-surface);
+  color: var(--app-text);
+}
+
+.app-shell .card-header a,
+.app-shell .card-header a:hover,
+.app-shell .card-header a:focus {
+  color: var(--app-text) !important;
+}
+
+.app-shell .footer {
+  margin-top: auto;
+  padding: 1rem 1.5rem !important;
+  border-top: 1px solid var(--app-border);
+  background: var(--app-surface) !important;
+  color: var(--app-muted);
+}
+
+.app-shell .copyright {
+  color: var(--app-muted);
+}
+
+.app-shell .btn-primary {
+  border-color: var(--app-primary);
+  background: var(--app-primary);
+}
+
+.app-shell .btn-primary:hover,
+.app-shell .btn-primary:focus-visible {
+  border-color: var(--app-primary-hover);
+  background: var(--app-primary-hover);
+}
+
+@media (max-width: 767.98px) {
+  .app-shell.wrapper > #sidebar,
+  .app-shell.wrapper > #sidebar.expand {
+    flex-basis: 3.5rem;
+    width: 3.5rem;
+    min-width: 3.5rem;
+  }
+
+  .app-shell #sidebar.expand .sidebar-logo,
+  .app-shell #sidebar.expand a.sidebar-link span {
+    display: none;
+  }
+
+  .app-shell #sidebar .toggle-btn {
+    width: 3.5rem;
+    min-height: 3.5rem;
+    padding: 0.5rem;
+  }
+
+  .app-shell #sidebar .sidebar-nav {
+    padding: 0.75rem 0.25rem;
+  }
+
+  .app-shell #sidebar a.sidebar-link {
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.25rem;
+  }
+
+  .app-shell .navbar {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .app-shell .navbar .navbar-collapse {
+    flex: 0 0 auto;
+  }
+
+  .app-shell .navbar .navbar-collapse > p {
+    display: none;
+  }
+
+  .app-shell .navbar .navbar-nav {
+    gap: 0.25rem;
+  }
+
+  .app-shell .panel-header-lg {
+    padding: 0.75rem 0.75rem 0.5rem;
+  }
+
+  .app-shell.wrapper > .main-panel > .content {
+    padding: 0.75rem;
+  }
+
+  .app-shell .footer {
+    padding: 0.75rem !important;
+  }
+}
